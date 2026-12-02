@@ -1,0 +1,116 @@
+.servicos__topo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--esp-4) var(--esp-12);
+  margin-bottom: var(--esp-16);
+}
+
+.servicos__topo .rotulo-secao {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.servicos__intro {
+  max-width: 44ch;
+  font-size: var(--fs-lead);
+  color: var(--texto-suave);
+}
+
+.servicos__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--esp-4);
+}
+
+/* Cartão com luz que segue o mouse */
+.servicos__cartao {
+  --x: 50%;
+  --y: 50%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+  padding: var(--esp-8);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-md);
+  background: var(--fundo-elevado);
+  overflow: hidden;
+  transition:
+    transform var(--dur-media) var(--ease-suave),
+    border-color var(--dur-media);
+}
+
+.servicos__cartao::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(320px circle at var(--x) var(--y), rgba(var(--acento-rgb), 0.14), transparent 65%);
+  opacity: 0;
+  transition: opacity var(--dur-media);
+}
+
+.servicos__cartao:hover {
+  transform: translateY(-4px);
+  border-color: var(--borda-forte);
+}
+
+.servicos__cartao:hover::before {
+  opacity: 1;
+}
+
+.servicos__numero {
+  position: absolute;
+  top: var(--esp-6);
+  right: var(--esp-6);
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-legenda);
+  color: var(--texto-suave);
+}
+
+.servicos__icone {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: auto;
+  border-radius: 14px;
+  background: var(--cor-grafite-800);
+  color: var(--cor-off-white);
+  transition:
+    background-color var(--dur-media),
+    color var(--dur-media),
+    transform var(--dur-media) var(--ease-suave);
+}
+
+.servicos__cartao:hover .servicos__icone {
+  background: var(--acento);
+  color: var(--cor-grafite-900);
+  transform: rotate(-8deg) scale(1.05);
+}
+
+.servicos__titulo {
+  margin-top: var(--esp-8);
+  font-size: var(--fs-h3);
+}
+
+.servicos__descricao {
+  margin-top: var(--esp-3);
+  color: var(--texto-suave);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 760px) {
+  .servicos__topo {
+    grid-template-columns: 1fr;
+  }
+
+  .servicos__cartao {
+    min-height: 0;
+  }
+
+  .servicos__titulo {
+    margin-top: var(--esp-6);
+  }
+}

@@ -1,0 +1,69 @@
+/* Tokens da marca Softier — única fonte de cores, fontes, espaços e movimento. */
+:root {
+  /* Cores base */
+  --cor-grafite-900: #0e0e10;
+  --cor-grafite-800: #1a1a1c;
+  --cor-grafite-700: #262629;
+  --cor-grafite-600: #3a3a3e;
+  --cor-pedra-500: #6e6b66;
+  --cor-pedra-400: #a8a39a;
+  --cor-pedra-200: #d9d6cf;
+  --cor-off-white: #f2f1ee;
+  --cor-branco: #fafaf8;
+  --cor-ardosia: #7495BF;
+  --cor-ardosia-clara: #A9C0DE;
+  --cor-erro: #e07a6a;
+
+  /* Papéis semânticos (tema escuro padrão) */
+  --fundo: var(--cor-grafite-900);
+  --fundo-elevado: var(--cor-grafite-800);
+  --fundo-cartao: rgba(255, 255, 255, 0.03);
+  --texto: var(--cor-off-white);
+  --texto-suave: #a3a19c;
+  --borda: rgba(242, 241, 238, 0.1);
+  --borda-forte: rgba(242, 241, 238, 0.22);
+  --acento: var(--cor-ardosia);
+  --acento-rgb: 116, 149, 191; /* mesma cor de --cor-ardosia, para usar em rgba(var(--acento-rgb), alfa) */
+  --texto-sobre-acento: var(--cor-grafite-900);
+
+  /* Tipografia */
+  --fonte-titulo: 'Outfit', system-ui, sans-serif;
+  --fonte-texto: 'Inter', system-ui, sans-serif;
+  --fs-legenda: 0.8125rem;
+  --fs-corpo: 1rem;
+  --fs-lead: clamp(1.0625rem, 0.9rem + 0.5vw, 1.25rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --fs-h2: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  --fs-h1: clamp(2.75rem, 1.6rem + 4.2vw, 5.25rem);
+
+  /* Espaços */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-6: 1.5rem;
+  --esp-8: 2rem;
+  --esp-12: 3rem;
+  --esp-16: 4rem;
+  --esp-24: 6rem;
+  --esp-secao: clamp(5rem, 3rem + 8vw, 10rem);
+
+  /* Layout */
+  --largura-max: 1200px;
+  --margem-lateral: clamp(1.25rem, 4vw, 3rem);
+  --raio-sm: 10px;
+  --raio-md: 16px;
+  --raio-lg: 28px;
+  --raio-pill: 999px;
+
+  /* Movimento */
+  --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-rapida: 180ms;
+  --dur-media: 320ms;
+  --dur-lenta: 700ms;
+
+  /* Camadas */
+  --z-cabecalho: 50;
+  --z-flutuante: 60;
+  --z-cursor: 100;
+}

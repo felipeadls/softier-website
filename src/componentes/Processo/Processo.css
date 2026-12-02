@@ -1,0 +1,109 @@
+.processo__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--esp-16);
+  align-items: start;
+}
+
+.processo__topo {
+  position: sticky;
+  top: 120px;
+}
+
+.processo__intro {
+  max-width: 40ch;
+  margin-top: var(--esp-6);
+  font-size: var(--fs-lead);
+  color: var(--texto-suave);
+}
+
+.processo__lista {
+  position: relative;
+  padding-left: var(--esp-12);
+}
+
+.processo__etapas {
+  display: grid;
+  gap: var(--esp-16);
+}
+
+.processo__trilho {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 7px;
+  width: 1px;
+  background: var(--borda);
+}
+
+.processo__progresso {
+  position: absolute;
+  inset: 0;
+  background: var(--acento);
+  transform-origin: top;
+}
+
+.processo__lista--estatica .processo__progresso {
+  transform: none;
+}
+
+.processo__etapa {
+  position: relative;
+  opacity: 0.35;
+  transition: opacity var(--dur-lenta) var(--ease-suave);
+}
+
+.processo__etapa--ativa,
+.processo__lista--estatica .processo__etapa {
+  opacity: 1;
+}
+
+.processo__marcador {
+  position: absolute;
+  top: 6px;
+  left: calc(var(--esp-12) * -1);
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid var(--borda-forte);
+  background: var(--fundo);
+  transition:
+    background-color var(--dur-media),
+    border-color var(--dur-media),
+    box-shadow var(--dur-media);
+}
+
+.processo__etapa--ativa .processo__marcador {
+  border-color: var(--acento);
+  background: var(--acento);
+  box-shadow: 0 0 0 6px rgba(var(--acento-rgb), 0.15);
+}
+
+.processo__passo {
+  font-size: var(--fs-legenda);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.processo__titulo {
+  margin-top: var(--esp-2);
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+}
+
+.processo__descricao {
+  max-width: 40ch;
+  margin-top: var(--esp-3);
+  color: var(--texto-suave);
+}
+
+@media (max-width: 900px) {
+  .processo__grade {
+    grid-template-columns: 1fr;
+    gap: var(--esp-12);
+  }
+
+  .processo__topo {
+    position: static;
+  }
+}

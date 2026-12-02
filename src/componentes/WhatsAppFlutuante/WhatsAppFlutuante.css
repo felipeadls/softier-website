@@ -1,0 +1,46 @@
+.whatsapp-flutuante {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: var(--z-flutuante);
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 56px;
+  padding: 0 16px;
+  border-radius: var(--raio-pill);
+  background: var(--acento);
+  color: var(--texto-sobre-acento);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(20px) scale(0.9);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-media) var(--ease-suave),
+    transform var(--dur-media) var(--ease-suave),
+    gap var(--dur-media) var(--ease-suave);
+}
+
+.whatsapp-flutuante--visivel {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.whatsapp-flutuante__texto {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: 500;
+  transition: max-width var(--dur-lenta) var(--ease-suave);
+}
+
+.whatsapp-flutuante:hover,
+.whatsapp-flutuante:focus-visible {
+  gap: var(--esp-2);
+}
+
+.whatsapp-flutuante:hover .whatsapp-flutuante__texto,
+.whatsapp-flutuante:focus-visible .whatsapp-flutuante__texto {
+  max-width: 160px;
+}

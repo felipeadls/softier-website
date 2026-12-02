@@ -1,0 +1,74 @@
+.botao {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 var(--esp-6);
+  border-radius: var(--raio-pill);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color var(--dur-media) var(--ease-suave),
+    border-color var(--dur-media) var(--ease-suave);
+}
+
+.botao__conteudo {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+/* Preenchimento que sobe no hover */
+.botao::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform var(--dur-media) var(--ease-suave);
+}
+
+.botao:hover::before,
+.botao:focus-visible::before {
+  transform: translateY(0);
+}
+
+.botao svg {
+  transition: transform var(--dur-media) var(--ease-suave);
+}
+
+.botao:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* Variantes */
+.botao--primario {
+  background: var(--acento);
+  color: var(--texto-sobre-acento);
+}
+
+.botao--primario::before {
+  background: var(--cor-off-white);
+}
+
+.botao--secundario {
+  border: 1px solid var(--borda-forte);
+  color: var(--texto);
+}
+
+.botao--secundario::before {
+  background: var(--texto);
+}
+
+.botao--secundario:hover,
+.botao--secundario:focus-visible {
+  border-color: var(--texto);
+  color: var(--fundo);
+}

@@ -1,0 +1,9 @@
+.simbolo-3d {
+  display: block;
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45));
+  animation: simbolo-flutuar 6s ease-in-out infinite;
+}
+
+@keyframes simbolo-flutuar {
+  50% { transform: translateY(-12px) rotate(-3deg); }
+}

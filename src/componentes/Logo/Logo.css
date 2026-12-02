@@ -1,0 +1,46 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.logo__simbolo {
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
+  transition: transform var(--dur-lenta) var(--ease-suave);
+}
+
+.logo:hover .logo__simbolo {
+  transform: rotate(180deg);
+}
+
+.logo__folha--base { fill: var(--cor-ardosia); }
+.logo--clara .logo__folha--topo { fill: var(--cor-off-white); }
+.logo--escura .logo__folha--topo { fill: var(--cor-grafite-800); }
+
+.logo__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+}
+
+.logo__nome {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.logo--clara .logo__nome { color: var(--cor-off-white); }
+.logo--escura .logo__nome { color: var(--cor-grafite-800); }
+.logo__ponto { color: var(--cor-ardosia); }
+
+.logo__tagline {
+  font-family: var(--fonte-titulo);
+  font-size: 0.32em;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}

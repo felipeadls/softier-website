@@ -1,0 +1,8 @@
+.cena-s3d {
+  position: absolute;
+  inset: -10%;
+}
+
+.cena-s3d canvas {
+  touch-action: pan-y;
+}
